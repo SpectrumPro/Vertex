@@ -1835,12 +1835,17 @@ class Cell extends TableItem:
 	
 	
 	## Sets this Cell to display the value of a SettingsModule
-	func use_settings_module(p_settings_module: SettingsModule) -> Cell:
+	## if p_no_value_change == true, the value of this cell will not be changed
+	## used when deleting a cell to avoid unwanted resort calls
+	func use_settings_module(p_settings_module: SettingsModule, p_no_value_change: bool = false) -> Cell:
 		if is_instance_valid(_settings_module):
 			_settings_module.unsubscribe(_on_settings_module_value_changed)
 			_settings_module.disconnect_name_signal(_on_settings_module_name_changed)
 		
 		_settings_module = p_settings_module
+		
+		if p_no_value_change:
+			return
 		
 		if is_instance_valid(_settings_module):
 			_settings_module.subscribe(_on_settings_module_value_changed)
@@ -2080,7 +2085,7 @@ class Cell extends TableItem:
 			set_selected(false)
 		
 		if is_instance_valid(_settings_module):
-			use_settings_module(null)
+			use_settings_module(null, true)
 		
 		RenderingServer.canvas_item_clear(_clip_canvas)
 		RenderingServer.canvas_item_clear(_draw_canvas)
