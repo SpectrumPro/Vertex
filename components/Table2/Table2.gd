@@ -326,7 +326,7 @@ func queue_sort() -> void:
 
 ## Queues a redraw of the table
 func queue_redraw_table() -> void:
-	_canvas.queue_redraw()
+	queue(_canvas.queue_redraw)
 
 
 ## Sets the index of the given row
