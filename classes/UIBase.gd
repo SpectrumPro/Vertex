@@ -28,6 +28,12 @@ var _class_tree: Array[String]
 ## The SettingsManager instance associated with this object. Variable name can be arbitrary.
 var _settings: SettingsManager = SettingsManager.new()
 
+## The GBC Compatable object that parents this object. Variable name can be arbitrary.
+var _parent_object: GlobalBaseClass
+
+## The ChildType for this object. Variable name can be arbitrary.
+var _child_type: ChildManager.ChildType = ChildManager.ChildType.NONE_EXCLUSIVE
+
 ## Stores all queued callables for this frame
 var _queue_order: Array[Callable] = []
 
@@ -73,6 +79,16 @@ func get_class_tree() -> Array[String]:
 ## Returns the SettingsManager for this object.
 func get_settings() -> SettingsManager:
 	return _settings
+
+
+## Returns the parent object that parents this object
+func get_parent_object() -> GlobalBaseClass:
+	return _parent_object
+
+
+## Returns the ChildType of this object
+func get_child_type() -> ChildManager.ChildType:
+	return _child_type
 
 
 ## Sets the name of this object. If p_no_signal is true, the name_changed signal is not emitted.
@@ -130,6 +146,11 @@ func deserialize(p_serialized_data: Dictionary, p_flags: Data.SerializationFlags
 func _set_class_name(p_class_name: String) -> void:
 	_class_name = p_class_name
 	_class_tree.append(p_class_name)
+
+
+## Sets the ChildType for this object
+func _set_child_type(p_child_type: ChildManager.ChildType) -> void:
+	_child_type = p_child_type
 
 
 ## Calls all the Callables in the queue
