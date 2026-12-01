@@ -32,8 +32,8 @@ const DISALLOWED_DATA_TYPES: Array[Data.Type] = [
 ## RefMap for SettignsManager: Table2.Row
 var _managers: RefMap = RefMap.new()
 
-## Stores all Table2.Columns using { class_index: { SettingsModule.get_id(): Table2.Column } }
-var _columns: Dictionary[int, Dictionary]
+## Stores all Table2.Columns using { SettingsModule.get_id(): Table2.Column }
+var _columns: Dictionary[String, Table2.Column]
 
 ## Stores all users of each column in a set, so they can be deleted when not used
 ## { Table.Column: { SettingsManager: SettingsModule } }
@@ -62,23 +62,18 @@ func add_manager(p_manager: SettingsManager) -> void:
 	if has_manager(p_manager):
 		return
 	
-	var inhr_list: Dictionary[String, int]
 	var data_to_add: Dictionary[Table2.Column, Variant]
-	
-	for classname: String in p_manager.get_inheritance_list():
-		inhr_list[classname] = inhr_list.size() + 1
 	
 	for module: SettingsModule in p_manager.get_modules().values():
 		if not is_module_allowed(module):
 			continue
 		
-		var index: int = inhr_list[module.get_visual_category()]
 		var id: String = module.get_id() 
-		var column: Table2.Column = _columns.get(index, {}).get(id)
+		var column: Table2.Column = _columns.get(id)
 		
 		if not is_instance_valid(column):
 			column = _table.create_column().set_title(id).set_visable(is_module_visable(module))
-			_columns.get_or_add(index, {})[id] = column
+			_columns[id] = column
 		
 		data_to_add[column] = module
 		_column_users.get_or_add(column, {})[p_manager] = module
@@ -103,10 +98,13 @@ func remove_manager(p_manager: SettingsManager) -> void:
 	
 	for column: Table2.Column in _column_users.keys():
 		var user_dict: Dictionary = _column_users[column]
+		var module: SettingsModule = user_dict[p_manager]
+		
 		user_dict.erase(p_manager)
 		
 		if not user_dict.size():
 			_table.remove_column(column)
+			_columns.erase(module.get_id())
 	
 	queue(_update_visable_columns)
 
