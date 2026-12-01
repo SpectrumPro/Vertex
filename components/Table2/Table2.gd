@@ -330,15 +330,21 @@ func queue_redraw_table() -> void:
 
 
 ## Sets the index of the given row
-func set_row_index(p_row: Row, p_index: int) -> void:
+func set_row_index(p_row: Row, p_new_index: int) -> void:
 	if p_row.get_table() != self:
 		return
 	
-	if p_row.get_index() == p_index or p_index < 0 or p_index >= _rows.size():
+	var old_index: int = p_row.get_index()
+	
+	if (
+		old_index == p_new_index
+		or p_new_index < 0 or p_new_index >= _rows.size()
+		or old_index < 0 or old_index >= _rows.size()
+	):
 		return
 	
-	_rows.remove_at(p_row.get_index())
-	_rows.insert(p_index, p_row)
+	_rows.remove_at(old_index)
+	_rows.insert(p_new_index, p_row)
 	
 	_recompute_rows()
 	queue_redraw_table()
