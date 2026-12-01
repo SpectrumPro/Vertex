@@ -52,6 +52,13 @@ layout_mode = 2
 text = "New"
 icon = ExtResource("6_rgyqr")
 
+[node name="AddComponent" type="Button" parent="VBoxContainer/PanelMenuBar/HBoxContainer/ScrollContainer/HBoxContainer/PanelContainer/HBoxContainer" unique_id=510294425]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(120, 0)
+layout_mode = 2
+text = "New"
+icon = ExtResource("6_rgyqr")
+
 [node name="DeleteComponent" type="Button" parent="VBoxContainer/PanelMenuBar/HBoxContainer/ScrollContainer/HBoxContainer/PanelContainer/HBoxContainer" unique_id=867544703]
 unique_name_in_owner = true
 custom_minimum_size = Vector2(120, 0)

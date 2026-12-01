@@ -7,7 +7,7 @@ class_name UIChildManager extends UIPanel
 
 
 ## The ChildManagerView used to displat the ChildManager
-@onready var _component_manager: ChildManagerView = %ChildManagerView
+@onready var _child_manager_view: ChildManagerView = %ChildManagerView
 
 ## The OptionButton used to select the ChildManager
 @onready var _child_manager_selection: OptionButton = %ChildManagerSelection
@@ -44,10 +44,11 @@ func _init(p_uuid: String = UUID.v4(), ...p_args: Array[Variant]) -> void:
 func _ready() -> void:
 	super._ready()
 	
-	_component_manager.set_new_button(%NewChild)
-	_component_manager.set_delete_button(%DeleteChild)
-	_component_manager.set_duplicate_button(%DuplicateChild)
-	_component_manager.set_view_mode_button(%ViewMode)
+	_child_manager_view.set_new_button(%NewChild)
+	_child_manager_view.set_add_button(%AddChild)
+	_child_manager_view.set_delete_button(%DeleteChild)
+	_child_manager_view.set_duplicate_button(%DuplicateChild)
+	_child_manager_view.set_view_mode_button(%ViewMode)
 
 
 ## Sets the component to show ChildManagers from
@@ -60,14 +61,14 @@ func set_component(p_object: Object) -> void:
 	_object_connections.connect_object(_current_object)
 	
 	get_component_button().set_component(p_object)
-	_component_manager.reset()
+	_child_manager_view.reset()
 	
 	_child_manager_selection.clear()
 	_manager_ids.clear()
 	_current_manager = null
 	
 	_invalid_selection.set_visible(true)
-	_component_manager.set_visible(false)
+	_child_manager_view.set_visible(false)
 	
 	var is_valid: bool = is_instance_valid(_current_object)
 	_child_manager_selection.set_disabled(not is_valid)
@@ -80,7 +81,7 @@ func set_component(p_object: Object) -> void:
 	
 	if child_managers.size():
 		_invalid_selection.set_visible(false)
-		_component_manager.set_visible(true)
+		_child_manager_view.set_visible(true)
 	else:
 		return
 	
@@ -104,7 +105,7 @@ func set_manager(p_child_manager: ChildManager) -> void:
 	if not is_instance_valid(_current_object) or _current_object != p_child_manager.get_parent():
 		set_component(p_child_manager.get_parent())
 	
-	_component_manager.reset()
+	_child_manager_view.reset()
 	_current_manager = p_child_manager
 	
 	var is_valid: bool = is_instance_valid(p_child_manager)
@@ -112,7 +113,7 @@ func set_manager(p_child_manager: ChildManager) -> void:
 	if not is_valid:
 		return
 	
-	_component_manager.mode_child_manager(p_child_manager)
+	_child_manager_view.mode_child_manager(p_child_manager)
 	_child_manager_selection.select(_manager_ids.find(p_child_manager.get_id()))
 	_previous_selected_manager = p_child_manager.get_id()
 

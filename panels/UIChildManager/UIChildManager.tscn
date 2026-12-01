@@ -58,6 +58,14 @@ disabled = true
 text = "New"
 icon = ExtResource("4_bw18i")
 
+[node name="AddChild" type="Button" parent="VBoxContainer/PanelMenuBar/HBoxContainer/ScrollContainer/HBoxContainer/PanelContainer2/HBoxContainer" unique_id=208164672]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(120, 0)
+layout_mode = 2
+disabled = true
+text = "Add"
+icon = ExtResource("4_bw18i")
+
 [node name="DeleteChild" type="Button" parent="VBoxContainer/PanelMenuBar/HBoxContainer/ScrollContainer/HBoxContainer/PanelContainer2/HBoxContainer" unique_id=776133583]
 unique_name_in_owner = true
 custom_minimum_size = Vector2(120, 0)

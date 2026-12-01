@@ -33,6 +33,9 @@ var _class_filter: String
 ## The NewComponent Button
 var _new_button: Button
 
+## The AddComponent Button
+var _add_button: Button 
+
 ## The DeleteComponent Button
 var _delete_button: Button
 
@@ -134,6 +137,19 @@ func set_new_button(p_button: Button) -> void:
 	queue(_update_buttons)
 
 
+## Sets the NewComponent Button
+func set_add_button(p_button: Button) -> void:
+	if is_instance_valid(_add_button):
+		_add_button.pressed.disconnect(_on_add_button_pressed)
+	
+	_add_button = p_button
+	
+	if is_instance_valid(_add_button):
+		_add_button.pressed.connect(_on_add_button_pressed)
+	
+	queue(_update_buttons)
+
+
 ## Sets the DeleteComponent Button
 func set_delete_button(p_button: Button) -> void:
 	if is_instance_valid(_delete_button):
@@ -182,6 +198,11 @@ func get_new_button() -> Button:
 	return _new_button
 
 
+## Returns the AddComponent Button
+func get_add_button() -> Button:
+	return _add_button
+
+
 ## Returns the DeleteComponent Button
 func get_delete_button() -> Button:
 	return _delete_button
@@ -213,25 +234,37 @@ func _class_callback(p_added: Array, p_removed: Array) -> void:
 
 ## Updates the enabled state on all buttons based on selected items
 func _update_buttons() -> void:
+	var creation_allowed: bool = false
 	var addition_allowed: bool = false
 	var deletion_allowed: bool = false
 	var duplication_allowed: bool = false
 	var has_selected: bool = _settings_manager_multi_view.is_any_selected()
 	
 	if is_instance_valid(_child_manager):
+		creation_allowed = _child_manager.is_creation_allowed()
 		addition_allowed = _child_manager.is_addition_allowed()
 		deletion_allowed = _child_manager.is_deletion_allowed()
 		duplication_allowed = _child_manager.is_duplication_allowed()
 	
-	_new_button.set_disabled(not addition_allowed)
+	_new_button.set_disabled(not creation_allowed)
+	_add_button.set_disabled(not addition_allowed)
 	_delete_button.set_disabled(not (deletion_allowed and has_selected))
 	_duplicate_button.set_disabled(not (duplication_allowed and has_selected))
+	
+	_add_button.set_visible(not (_mode == Mode.GBCINDEX or not addition_allowed))
 
 
 ## Called when the NewComponent Button is pressed
 func _on_new_button_pressed() -> void:
 	Popups.ObjectSelector_class(self, _child_manager.get_index_class(), _class_filter).then(func (p_classname: String):
 		_child_manager.create_child(p_classname)
+	)
+
+
+## Called when the AddComponent Button is pressed
+func _on_add_button_pressed() -> void:
+	Popups.ObjectSelector(self, _child_manager.get_index_class(), _class_filter).then(func (p_object: Object):
+		_child_manager.add_child(p_object)
 	)
 
 
