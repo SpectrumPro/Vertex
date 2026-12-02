@@ -21,7 +21,6 @@ enum ColumnDisplay {
 const DISALLOWED_DATA_TYPES: Array[Data.Type] = [
 	Data.Type.NULL, 
 	Data.Type.ACTION,
-	Data.Type.PACKEDSCENE
 ]
 
 
