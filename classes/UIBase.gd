@@ -46,6 +46,9 @@ var _queue_call_defered: bool = false
 ## True if _call_queue is running currently
 var _queue_is_calling: bool = false
 
+## True if delete() had been called. Variable name can be arbitrary.
+var _is_deleted_requested: bool = false
+
 
 ## init
 func _init(p_uuid: String = UUID.v4(), ..._p_args: Array[Variant]) -> void:
@@ -105,6 +108,11 @@ func set_uname(p_name: String, p_no_signal: bool = false) -> void:
 		name_changed.emit(_name)
 
 
+## Returns true if delete() has been called and delete_requested has been emitted
+func is_delete_requested() -> bool:
+	return _is_deleted_requested
+
+
 ## Queues a callable for execution, will only allow it to be called once per frame. Uses call_deferred
 func queue(p_callable: Callable, p_args: Array[Variant] = []) -> bool:
 	if _queue_is_calling:
@@ -126,6 +134,7 @@ func queue(p_callable: Callable, p_args: Array[Variant] = []) -> bool:
 
 ## Emits the delete_requested signal to notify that this object should be deleted.
 func delete() -> void:
+	_is_deleted_requested = true
 	delete_requested.emit()
 
 
