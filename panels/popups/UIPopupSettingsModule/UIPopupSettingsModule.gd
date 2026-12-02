@@ -36,7 +36,10 @@ func set_module(p_modules: Array[SettingsModule], p_virtual_parameters: int = 0)
 		return
 	
 	var first_module: SettingsModule = p_modules[0]
-	var new_data_input: DataInput = UIDB.instance_data_input(first_module.get_data_type())
+	var new_data_input: DataInput = UIDB.instance_data_input(
+		first_module.get_data_type(), 
+		first_module.get_sub_type()
+	)
 	
 	new_data_input.ready.connect(func ():
 		new_data_input.set_module(p_modules, p_virtual_parameters)
