@@ -54,6 +54,7 @@ var _is_deleted_requested: bool = false
 func _init(p_uuid: String = UUID.v4(), ..._p_args: Array[Variant]) -> void:
 	_uuid = p_uuid
 	_set_class_name("UIBase")
+	_set_child_type(ChildManager.ChildType.EXCLUSIVE)
 	
 	_settings.set_owner(self)
 	_settings.set_inheritance_array(_class_tree)
@@ -133,9 +134,11 @@ func queue(p_callable: Callable, p_args: Array[Variant] = []) -> bool:
 
 
 ## Emits the delete_requested signal to notify that this object should be deleted.
+## Also calls queue_free to free this node from memeroy, as the Node object does not extend RefCounted
 func delete() -> void:
 	_is_deleted_requested = true
 	delete_requested.emit(self)
+	queue_free()
 
 
 ## Returns a JSON-compliant dictionary containing a serialized version of this object.

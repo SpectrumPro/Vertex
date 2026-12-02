@@ -11,4 +11,3 @@ func _init(p_uuid: String = UUID.v4(), ...p_args: Array[Variant]) -> void:
 	super._init(p_uuid, p_args)
 	
 	_set_class_name("UIComponent")
-	_set_child_type(ChildManager.ChildType.EXCLUSIVE)
