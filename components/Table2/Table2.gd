@@ -326,19 +326,25 @@ func queue_sort() -> void:
 
 ## Queues a redraw of the table
 func queue_redraw_table() -> void:
-	_canvas.queue_redraw()
+	queue(_canvas.queue_redraw)
 
 
 ## Sets the index of the given row
-func set_row_index(p_row: Row, p_index: int) -> void:
+func set_row_index(p_row: Row, p_new_index: int) -> void:
 	if p_row.get_table() != self:
 		return
 	
-	if p_row.get_index() == p_index or p_index < 0 or p_index >= _rows.size():
+	var old_index: int = p_row.get_index()
+	
+	if (
+		old_index == p_new_index
+		or p_new_index < 0 or p_new_index >= _rows.size()
+		or old_index < 0 or old_index >= _rows.size()
+	):
 		return
 	
-	_rows.remove_at(p_row.get_index())
-	_rows.insert(p_index, p_row)
+	_rows.remove_at(old_index)
+	_rows.insert(p_new_index, p_row)
 	
 	_recompute_rows()
 	queue_redraw_table()
@@ -1835,12 +1841,17 @@ class Cell extends TableItem:
 	
 	
 	## Sets this Cell to display the value of a SettingsModule
-	func use_settings_module(p_settings_module: SettingsModule) -> Cell:
+	## if p_no_value_change == true, the value of this cell will not be changed
+	## used when deleting a cell to avoid unwanted resort calls
+	func use_settings_module(p_settings_module: SettingsModule, p_no_value_change: bool = false) -> Cell:
 		if is_instance_valid(_settings_module):
 			_settings_module.unsubscribe(_on_settings_module_value_changed)
 			_settings_module.disconnect_name_signal(_on_settings_module_name_changed)
 		
 		_settings_module = p_settings_module
+		
+		if p_no_value_change:
+			return
 		
 		if is_instance_valid(_settings_module):
 			_settings_module.subscribe(_on_settings_module_value_changed)
@@ -2080,7 +2091,7 @@ class Cell extends TableItem:
 			set_selected(false)
 		
 		if is_instance_valid(_settings_module):
-			use_settings_module(null)
+			use_settings_module(null, true)
 		
 		RenderingServer.canvas_item_clear(_clip_canvas)
 		RenderingServer.canvas_item_clear(_draw_canvas)

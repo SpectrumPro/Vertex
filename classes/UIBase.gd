@@ -28,6 +28,12 @@ var _class_tree: Array[String]
 ## The SettingsManager instance associated with this object. Variable name can be arbitrary.
 var _settings: SettingsManager = SettingsManager.new()
 
+## Set to store all UIBase parents of this object. Variable name can be arbitrary.
+var _parent_objects: Set = Set.new(TYPE_OBJECT)
+
+## The ChildType for this object. Variable name can be arbitrary.
+var _child_type: ChildManager.ChildType = ChildManager.ChildType.NONE_EXCLUSIVE
+
 ## Stores all queued callables for this frame
 var _queue_order: Array[Callable] = []
 
@@ -73,6 +79,22 @@ func get_class_tree() -> Array[String]:
 ## Returns the SettingsManager for this object.
 func get_settings() -> SettingsManager:
 	return _settings
+
+
+## Returns the first parent object. 
+## Mutiple parents can exist if ChildMode is NONE_EXCLUSIVE, see get_parent_objects
+func get_parent_object() -> UIBase:
+	return _parent_objects.get_at(0) if _parent_objects.size() else null
+
+
+## Returns all parent objects
+func get_parent_objects() -> Array:
+	return _parent_objects.get_as_array()
+
+
+## Returns the ChildType of this object
+func get_child_type() -> ChildManager.ChildType:
+	return _child_type
 
 
 ## Sets the name of this object. If p_no_signal is true, the name_changed signal is not emitted.
@@ -130,6 +152,50 @@ func deserialize(p_serialized_data: Dictionary, p_flags: Data.SerializationFlags
 func _set_class_name(p_class_name: String) -> void:
 	_class_name = p_class_name
 	_class_tree.append(p_class_name)
+
+
+## Sets the ChildType for this object
+func _set_child_type(p_child_type: ChildManager.ChildType) -> void:
+	_child_type = p_child_type
+
+
+## Sets the parent object, returns true if it was changed
+## Only works when ChildMode == EXCLUSIVE
+func _set_parent(p_parent: UIBase) -> bool:
+	if _child_type != ChildManager.ChildType.EXCLUSIVE:
+		push_error("ChildType must be ChildType.EXCLUSIVE to use _set_parent")
+		return false
+	
+	if _parent_objects.size() and is_instance_valid(p_parent):
+		push_error("This object already has a parent. Use _set_parent(null) to remove")
+		return false
+	
+	_parent_objects.clear()
+	_parent_objects.add(p_parent)
+	
+	return true
+
+
+## Adds a parent object, returns true if it was changed
+## Only works when ChildMode == NONE_EXCLUSIVE
+func _add_parent(p_parent: UIBase) -> bool:
+	if _child_type != ChildManager.ChildType.NONE_EXCLUSIVE:
+		push_error("ChildType must be ChildType.NONE_EXCLUSIVE to use _add_parent")
+		return false
+	
+	_parent_objects.add(p_parent)
+	return true
+
+
+## Removes a parent object, returns true if it was changed
+## Only works when ChildMode == NONE_EXCLUSIVE
+func _remove_parent(p_parent: UIBase) -> bool:
+	if _child_type != ChildManager.ChildType.NONE_EXCLUSIVE:
+		push_error("ChildType must be ChildType.NONE_EXCLUSIVE to use _remove_parent")
+		return false
+	
+	_parent_objects.remove(p_parent)
+	return true
 
 
 ## Calls all the Callables in the queue
