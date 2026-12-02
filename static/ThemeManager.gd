@@ -53,7 +53,6 @@ class StyleBoxes:
 	static var PanelMenuBarBase			= preload("res://modules/Vertex/assets/styles/PanelMenuBar.tres") ## Popup style for PanelManuBar
 	static var PanelMenuBarPopup		= preload("res://modules/Vertex/assets/styles/PanelMenuBarPopup.tres") ## Popup style for PanelManuBar Popup mode
 	static var SelectBoxBackground		= preload("res://modules/Vertex/assets/styles/SelectBoxBackground.tres") ## Stylebox for the SelectBox component
-	static var GridPoint				= preload("res://modules/Vertex/assets/styles/GridPoint.tres") ## Stylebox for the grid Point
 	static var ResolveBoxStyle			= preload("res://modules/Vertex/assets/styles/ResolveBox.tres") ## Stylebox for the ResolveBoxStyle
 	static var ResolveBoxBGLess			= preload("res://modules/Vertex/assets/styles/ResolveBoxNoBG.tres") ## Stylebox for the ResolveBox Background less
 
