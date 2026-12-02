@@ -135,7 +135,7 @@ func queue(p_callable: Callable, p_args: Array[Variant] = []) -> bool:
 ## Emits the delete_requested signal to notify that this object should be deleted.
 func delete() -> void:
 	_is_deleted_requested = true
-	delete_requested.emit()
+	delete_requested.emit(self)
 
 
 ## Returns a JSON-compliant dictionary containing a serialized version of this object.
